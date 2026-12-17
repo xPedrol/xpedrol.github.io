@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Lucas Santos Ferreira, desenvolvedor full stack</title>
+  <meta name="description" content="Pedro Lucas Santos Ferreira, desenvolvedor full stack em Viçosa, MG. Trabalho com Vue.js, Angular, Node.js, PHP e Laravel. Veja minha trajetória, meus projetos e meus contatos." />
+  <meta name="theme-color" content="#0e1830" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e1830'/><path d='M4 22c4-6 7-9 11-9s6 4 13 1M4 27c5-4 8-6 12-6s7 2 12 0' stroke='%23e3b341' stroke-width='2' fill='none'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#sobre">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="topbar__mark" href="#topo" aria-label="Início">PL</a>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="topo">
+      <canvas class="hero__terrain" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <p class="hero__coords" aria-label="Viçosa, Minas Gerais">
+          <span>20°45′S 42°52′O</span>
+          <span>Viçosa, Minas Gerais</span>
+        </p>
+        <h1 class="hero__name">
+          <span class="line"><span class="line__inner">Pedro Lucas</span></span>
+          <span class="line"><span class="line__inner">Santos Ferreira</span></span>
+        </h1>
+        <div class="hero__foot">
+          <p class="hero__role">Desenvolvedor full stack. Construo sistemas web de ponta a ponta com Vue.js, Angular, Node.js e Laravel. Já trabalhei com acervos históricos e gestão de saúde domiciliar.</p>
+          <ul class="hero__links">
+            <li><a href="#projetos">Ver projetos</a></li>
+            <li><a href="mailto:pedrolucassantosferreira426@gmail.com">Enviar e-mail</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="hero__hint" aria-hidden="true">role a página</p>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+      <div class="wrap about__grid">
+        <h2 class="section-title">Sobre</h2>
+        <div class="about__text">
+          <p class="about__lead">Estudo Ciência da Computação na Universidade Federal de Viçosa e trabalho com desenvolvimento web há seis anos. Minha formação começou no curso técnico em Desenvolvimento de Sistemas no CEFET-MG.</p>
+          <p>Já passei por um laboratório de pesquisa, uma plataforma de saúde e uma software house. Em todos, a rotina era parecida: entender quem usa o sistema, desenvolver o front-end e o back-end, versionar com Git e entregar em equipe. Gosto de problemas que pedem soluções criativas e de ver o código virar algo que as pessoas usam de verdade.</p>
+        </div>
+        <dl class="about__facts">
+          <div><dt>Anos programando</dt><dd>6</dd></div>
+          <div><dt>Empresas e laboratórios</dt><dd>3</dd></div>
+          <div><dt>Projetos publicados</dt><dd>13</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- TRAJETÓRIA -->
+    <section class="journey" id="trajetoria">
+      <div class="wrap">
+        <h2 class="section-title">Trajetória</h2>
+        <p class="section-intro">Do curso técnico no CEFET-MG, em 2018, até hoje.</p>
+        <ol class="journey__list">
+          <li class="stop">
+            <span class="stop__year"><small>jan</small>2018</span>
+            <div class="stop__body">
+              <h3>Técnico em Desenvolvimento de Sistemas</h3>
+              <p class="stop__where">CEFET-MG, jan 2018 a mar 2021</p>
+              <p>No curso integrado, escrevi meus primeiros sistemas e aprendi os fundamentos de programação, banco de dados e redes.</p>
+            </div>
+          </li>
+          <li class="stop">
+            <span class="stop__year"><small>mai</small>2022</span>
+            <div class="stop__body">
+              <h3>Bacharelado em Ciência da Computação</h3>
+              <p class="stop__where">Universidade Federal de Viçosa, desde mai 2022</p>
+              <p>Comecei a graduação em 2022 e concilio o curso com o trabalho.</p>
+            </div>
+          </li>
+          <li class="stop">
+            <span class="stop__year"><small>set</small>2022</span>
+            <div class="stop__body">
+              <h3>Desenvolvedor full stack no LAMPEH</h3>
+              <p class="stop__where">Departamento de História da UFV, set 2022 a set 2024</p>
+              <p>Como estagiário do Laboratório Multimídia de Pesquisa Histórica, construí a plataforma de acesso a documentos digitalizados da história de Minas Gerais, hoje usada em dois acervos públicos.</p>
+              <p class="stop__stack">Laravel, Bootstrap, IIS Server</p>
+            </div>
+          </li>
+          <li class="stop">
+            <span class="stop__year"><small>nov</small>2022</span>
+            <div class="stop__body">
+              <h3>Desenvolvedor full stack na Cuida Life</h3>
+              <p class="stop__where">nov 2022 a dez 2023</p>
+              <p>Fiz a manutenção de uma plataforma de gestão de saúde domiciliar que conecta hospitais, seguradoras e operadoras.</p>
+              <p class="stop__stack">Vue.js, Node.js</p>
+            </div>
+          </li>
+          <li class="stop">
+            <span class="stop__year"><small>jan</small>2025</span>
+            <div class="stop__body">
+              <h3>Desenvolvedor full stack na Doois Web</h3>
+              <p class="stop__where">Estágio remoto, desde jan 2025</p>
+              <p>Na software house, trabalho com uma equipe remota em projetos variados, como um chat com inteligência artificial e um aplicativo para celular. Implemento funcionalidades, de pagamentos a notificações, e corrijo bugs.</p>
+              <p class="stop__stack">Next.js, React Native, Node.js</p>
+            </div>
+          </li>
+          <li class="stop stop--now">
+            <span class="stop__year"><small>hoje</small>2026</span>
+            <div class="stop__body">
+              <h3>Estudando e trabalhando</h3>
+              <p class="stop__where">Viçosa, MG</p>
+              <p>Curso Ciência da Computação na UFV e trabalho como desenvolvedor full stack na Doois Web.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="work" id="projetos">
+      <div class="wrap">
+        <h2 class="section-title">Projetos</h2>
+
+        <h3 class="work__group">Sistemas em produção na UFV</h3>
+        <p class="section-intro">Desenvolvi os três sozinho. Hoje são usados por pesquisadores, estudantes e pelo público.</p>
+        <div class="feature">
+          <a class="feature__item" href="https://der.ufv.br/" target="_blank" rel="noopener">
+            <figure><img src="./projetos/der-ufv.webp" alt="Página inicial do site do Departamento de Economia Rural da UFV" loading="lazy" width="1280" height="800" /></figure>
+            <h4>Departamento de Economia Rural da UFV</h4>
+            <p>Site institucional do departamento.</p>
+            <p class="stack">PHP puro, MySQL, hospedagem na DTI da UFV</p>
+          </a>
+          <a class="feature__item" href="https://casasetecentista.lampeh.ufv.br/" target="_blank" rel="noopener">
+            <figure><img src="./projetos/cm.webp" alt="Página inicial do Arquivo da Casa Setecentista de Mariana" loading="lazy" width="1280" height="625" /></figure>
+            <h4>Arquivo da Casa Setecentista de Mariana</h4>
+            <p>Documentos do século XVIII digitalizados.</p>
+            <p class="stack">PHP, Laravel, Bootstrap, IIS Server</p>
+          </a>
+          <a class="feature__item" href="https://arquivocamaravicosa.lampeh.ufv.br/" target="_blank" rel="noopener">
+            <figure><img src="./projetos/arquivos-camara-vicosa.webp" alt="Página inicial do Arquivo da Câmara de Viçosa" loading="lazy" width="1280" height="625" /></figure>
+            <h4>Arquivo da Câmara Municipal de Viçosa</h4>
+            <p>Documentação histórica da Câmara.</p>
+            <p class="stack">PHP, Laravel, Bootstrap, IIS Server</p>
+          </a>
+        </div>
+
+        <h3 class="work__group">Estudos e experimentos</h3>
+        <p class="section-intro">Projetos pessoais para testar frameworks e ideias. Todos estão no ar.</p>
+        <ul class="index" id="index">
+          <li><a href="https://xpedrol.github.io/palmeiras-landing/" target="_blank" rel="noopener" data-img="./projetos/palmeiras.webp"><span class="index__name">Landing page do Palmeiras</span><span class="index__desc">História, títulos e estádio do clube, com cena 3D e animações na rolagem</span><span class="index__stack">Three.js, GSAP</span></a></li>
+          <li><a href="https://finances-angular.vercel.app/" target="_blank" rel="noopener" data-img="./projetos/finances.webp"><span class="index__name">Controle de finanças</span><span class="index__desc">Receitas, despesas e gráficos de saldo por mês e ano</span><span class="index__stack">Angular, Tailwind, Nest.js</span></a></li>
+          <li><a href="https://tetris-wheat.vercel.app/" target="_blank" rel="noopener" data-img="./projetos/tetris.webp"><span class="index__name">Tetris</span><span class="index__desc">O jogo clássico, com efeitos sonoros</span><span class="index__stack">Next.js, Sass</span></a></li>
+          <li><a href="https://online-shop-xi.vercel.app/" target="_blank" rel="noopener" data-img="./projetos/online-shop.webp"><span class="index__name">Loja de roupas</span><span class="index__desc">Carrinho, lista de desejos e compra, sem biblioteca de UI</span><span class="index__stack">Next.js, Sass</span></a></li>
+          <li><a href="https://the-forecaster.vercel.app/" target="_blank" rel="noopener" data-img="./projetos/the-forecaster.webp"><span class="index__name">Previsão do tempo</span><span class="index__desc">Temperatura, pressão e umidade de qualquer cidade via OpenWeather</span><span class="index__stack">Next.js, Chakra UI</span></a></li>
+          <li><a href="https://quiz-chi-five.vercel.app/" target="_blank" rel="noopener" data-img="./projetos/quiz.webp"><span class="index__name">Quiz</span><span class="index__desc">Perguntas com tempo limite para cada resposta</span><span class="index__stack">Next.js, Sass</span></a></li>
+          <li><a href="https://spotify-premium-clone.vercel.app/" target="_blank" rel="noopener" data-img="./projetos/spotify-premium-clone.webp"><span class="index__name">Página de planos do Spotify</span><span class="index__desc">Réplica fiel da página original, feita para estudar layout</span><span class="index__stack">Next.js, Sass</span></a></li>
+          <li><a href="https://tic-tac-toe-three-brown.vercel.app/" target="_blank" rel="noopener" data-img="./projetos/tic-tac-toe.webp"><span class="index__name">Jogo da velha</span><span class="index__desc">Com placar atualizado a cada rodada</span><span class="index__stack">Next.js, Chakra UI</span></a></li>
+          <li><a href="https://xpedrol.github.io/semaphore/" target="_blank" rel="noopener" data-img="./projetos/semaforo.webp"><span class="index__name">Semáforo</span><span class="index__desc">Simulação de um semáforo</span><span class="index__stack">HTML, CSS, JavaScript</span></a></li>
+          <li><a href="https://xpedrol.github.io/calculator/" target="_blank" rel="noopener" data-img="./projetos/calculator.webp"><span class="index__name">Calculadora</span><span class="index__desc">Versão simples, feita sem framework</span><span class="index__stack">HTML, CSS, JavaScript</span></a></li>
+        </ul>
+      </div>
+      <div class="preview" aria-hidden="true"><img alt="" /></div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="skills" id="habilidades">
+      <div class="wrap">
+        <h2 class="section-title">Ferramentas</h2>
+        <div class="skills__cols">
+          <div>
+            <h3>Front-end</h3>
+            <ul><li>Vue.js</li><li>Angular 8+</li><li>React, Next.js e React Native</li><li>JavaScript</li><li>HTML, CSS e Sass</li></ul>
+          </div>
+          <div>
+            <h3>Back-end</h3>
+            <ul><li>Node.js</li><li>Nest.js</li><li>PHP e Laravel</li><li>Spring Boot</li><li>MySQL</li></ul>
+          </div>
+          <div>
+            <h3>No dia a dia</h3>
+            <ul><li>Git</li><li>Métodos ágeis</li><li>IIS Server</li><li>Inglês intermediário</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato">
+      <div class="wrap">
+        <h2 class="section-title">Contato</h2>
+        <p class="contact__lead">Quer conversar sobre tecnologia ou sobre algum dos meus projetos? Escreva para mim.</p>
+        <a class="contact__mail" href="mailto:pedrolucassantosferreira426@gmail.com">pedrolucassantosferreira426<wbr>@gmail.com</a>
+        <div class="contact__grid">
+          <ul class="contact__list">
+            <li><a href="https://wa.me/5531993106988" target="_blank" rel="noopener">WhatsApp (31) 9 9310-6988</a></li>
+            <li><a href="https://github.com/xPedrol" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/pedrol03" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+          <form class="form" id="contact-form" novalidate>
+            <h3 class="form__title">Ou escreva por aqui</h3>
+            <div class="form__row">
+              <div class="field">
+                <label for="f-nome">Nome</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required />
+                <p class="field__error" id="f-nome-erro" hidden>Escreva seu nome.</p>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required />
+                <p class="field__error" id="f-email-erro" hidden>Escreva um e-mail válido, como nome@empresa.com.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-msg">Mensagem</label>
+              <textarea id="f-msg" name="mensagem" rows="5" required></textarea>
+              <p class="field__error" id="f-msg-erro" hidden>Escreva sua mensagem.</p>
+            </div>
+            <div class="form__foot">
+              <button type="submit">Enviar mensagem</button>
+              <p class="form__note" id="form-status" role="status">Ao enviar, seu app de e-mail abre com a mensagem pronta.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+      <footer class="footer wrap">
+        <p>Pedro Lucas Santos Ferreira, 2026. O relevo no topo da página é gerado em tempo real com Three.js.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
