@@ -588,9 +588,9 @@ section:not(.hero) { padding-block: clamp(5rem, 12vh, 9rem); }
 .feature__item p { font-size: 0.92rem; }
 .feature__item .stack { font-size: 0.82rem; }
 
-/* projetos criados com IA: capa inteira, sem corte */
-@media (min-width: 761px) and (max-width: 999px) {
-  .feature--ia > :first-child { grid-column: 1 / -1; }
+/* projetos criados com IA: dois por linha, capa inteira, sem corte */
+@media (min-width: 761px) {
+  .feature--ia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .feature--ia figure { aspect-ratio: 1200 / 630; }
 .feature__links { display: flex; gap: 1.5rem; margin-top: 0.4rem; font-size: 0.92rem; }
