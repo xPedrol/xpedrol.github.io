@@ -120,7 +120,9 @@ if (preview && canHover) {
 /* recalcula gatilhos quando as fontes chegam */
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
-/* ---------- formulário: monta o e-mail e abre o app de e-mail ---------- */
+/* ---------- formulário: envia pelo Web3Forms ---------- */
+// Chave pública gerada em https://web3forms.com. Vazia, o formulário abre o app de e-mail.
+const WEB3FORMS_KEY = "19938d2b-b860-406c-9094-b3defe11e1a1";
 const form = document.getElementById("contact-form");
 if (form) {
   const TO = "pedrolucassantosferreira426@gmail.com";
@@ -143,15 +145,74 @@ if (form) {
   fields.forEach((f) => f.el.addEventListener("blur", () => { if (f.el.value) check(f); }));
   fields.forEach((f) => f.el.addEventListener("input", () => { if (f.el.getAttribute("aria-invalid") === "true") check(f); }));
 
-  form.addEventListener("submit", (e) => {
+  const button = form.querySelector("button[type=submit]");
+  const buttonText = button.textContent;
+  let sending = false;
+
+  function setStatus(text, { done = false, link = null } = {}) {
+    status.textContent = text;
+    status.classList.toggle("is-done", done);
+    if (link) {
+      const a = document.createElement("a");
+      a.href = link;
+      a.textContent = "Enviar pelo aplicativo de e-mail";
+      status.append(" ", a);
+    }
+  }
+
+  function setSending(on) {
+    sending = on;
+    button.setAttribute("aria-disabled", String(on));
+    button.textContent = on ? "Enviando..." : buttonText;
+  }
+
+  if (WEB3FORMS_KEY) setStatus("Sua mensagem será enviada diretamente para o meu e-mail.");
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (sending) return;
     const invalid = fields.filter((f) => !check(f));
     if (invalid.length) { invalid[0].el.focus(); return; }
+
     const nome = form.nome.value.trim();
+    const email = form.email.value.trim();
+    const mensagem = form.mensagem.value.trim();
     const subject = `Contato pelo portfólio: ${nome}`;
-    const body = `${form.mensagem.value.trim()}\n\n${nome}\n${form.email.value.trim()}`;
-    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = "Se o seu app de e-mail abriu, falta só enviar por lá. Se não abriu, escreva para o endereço acima.";
-    status.classList.add("is-done");
+    const body = `${mensagem}\n\n${nome}\n${email}`;
+    const mailto = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (!WEB3FORMS_KEY) {
+      window.location.href = mailto;
+      setStatus("Conclua o envio no seu aplicativo de e-mail. Caso ele não tenha sido aberto, escreva para o endereço acima.", { done: true });
+      return;
+    }
+
+    setSending(true);
+    setStatus("Enviando sua mensagem...");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject,
+          from_name: "Portfólio",
+          name: nome,
+          email,
+          message: mensagem,
+          botcheck: form.botcheck.checked,
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+      form.reset();
+      setStatus("Mensagem enviada. Obrigado pelo contato!", { done: true });
+    } catch (err) {
+      console.error("Falha no envio do formulário:", err);
+      setStatus("Não foi possível confirmar o envio. Tente novamente ou use outra opção:", { link: mailto });
+    } finally {
+      setSending(false);
+    }
   });
 }

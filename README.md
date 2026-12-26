@@ -19,4 +19,5 @@ npm run dev
 - Cores e tipografia: variáveis no topo de `src/style.css`
 - Relevo 3D: `src/terrain.js`
 - Animações: `src/main.js`
+- Formulário de contato: chave do Web3Forms em `WEB3FORMS_KEY`, no `src/main.js`
 - Imagens dos projetos: `public/projetos/`
