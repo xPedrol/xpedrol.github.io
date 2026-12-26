@@ -129,7 +129,7 @@ if (form) {
   const status = document.getElementById("form-status");
   const fields = [
     { el: form.nome, err: "f-nome-erro", ok: (v) => v.trim().length > 0 },
-    { el: form.email, err: "f-email-erro", ok: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { el: form.email, err: "f-email-erro", ok: (v) => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
     { el: form.mensagem, err: "f-msg-erro", ok: (v) => v.trim().length > 0 },
   ];
 
@@ -172,13 +172,13 @@ if (form) {
     e.preventDefault();
     if (sending) return;
     const invalid = fields.filter((f) => !check(f));
-    if (invalid.length) { invalid[0].el.focus(); return; }
+    if (invalid.length) { setStatus(""); invalid[0].el.focus(); return; }
 
     const nome = form.nome.value.trim();
     const email = form.email.value.trim();
     const mensagem = form.mensagem.value.trim();
     const subject = `Contato pelo portfólio: ${nome}`;
-    const body = `${mensagem}\n\n${nome}\n${email}`;
+    const body = [mensagem, "", nome, email].join("\n").trim();
     const mailto = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     if (!WEB3FORMS_KEY) {
@@ -198,7 +198,7 @@ if (form) {
           subject,
           from_name: "Portfólio",
           name: nome,
-          email,
+          ...(email && { email }),
           message: mensagem,
           botcheck: form.botcheck.checked,
         }),
