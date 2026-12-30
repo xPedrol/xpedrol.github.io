@@ -590,18 +590,75 @@ section:not(.hero) { padding-block: clamp(5rem, 12vh, 9rem); }
 .feature__item p { font-size: 0.92rem; }
 .feature__item .stack { font-size: 0.82rem; }
 
-/* projetos criados com IA: dois por linha (o primeiro ocupa a linha toda se o total for ímpar), capa inteira, sem corte */
-@media (min-width: 761px) {
-  .feature--ia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .feature--ia > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+/* Projetos criados com IA */
+.feature--ia { container-type: inline-size; row-gap: clamp(2rem, 4vw, 3.5rem); }
+.feature--ia > div,
+.feature--ia .feature__item {
+  display: flex;
+  flex-direction: column;
 }
+.feature--ia .feature__item { flex: 1; }
 .feature--ia figure { aspect-ratio: 1200 / 630; }
-.feature__links { display: flex; gap: 1.5rem; margin-top: 0.4rem; font-size: 0.92rem; }
+.feature--ia h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+}
+.feature--ia h4::after {
+  content: "↗" / "";
+  color: var(--ouro);
+  font-weight: 400;
+}
+.feature--ia .stack {
+  margin-top: auto;
+  padding-top: .9rem;
+  font-size: .9rem;
+}
+.feature__links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: .25rem;
+  font-size: .95rem;
+}
 .feature__links a {
-  padding-block: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--ouro-fosco);
   text-underline-offset: 5px;
 }
-.feature__links a:hover { color: var(--ouro); }
+.feature__links a:hover,
+.feature--ia .feature__item:focus-visible h4 { color: var(--ouro); }
+
+@media (min-width: 761px) {
+  .feature--ia .feature__item:only-child { margin-bottom: calc(44px + .25rem); }
+  .feature--ia > div:first-child {
+    grid-column: 1 / -1;
+    position: relative;
+    justify-content: center;
+    padding-left: 56%;
+    padding-block: 1rem;
+    min-height: 27.3cqw; /* capa de 52% na proporção 1200 × 630 */
+  }
+  .feature--ia > div:first-child .feature__item {
+    flex: none;
+  }
+  .feature--ia > div:first-child figure {
+    position: absolute;
+    width: 52%;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+  }
+  .feature--ia > div:first-child h4 {
+    font: 800 clamp(2.6rem, 4vw, 4rem)/1 var(--display);
+  }
+  .feature--ia > div:first-child h4::after { font: 400 1.5rem var(--text); }
+  .feature--ia > div:first-child p:not(.stack, .feature__links) { font-size: 1rem; }
+  .feature--ia > div:first-child .stack { margin-top: 0; }
+}
